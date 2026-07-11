@@ -1,0 +1,15 @@
+{
+    "display_name": "Compact",
+    "loading_order": 10,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "tea",
+    "version": "0.2.0",
+    "homePage": "https://github.com/cha133/SillyTavern-Compact",
+    "generate_interceptor": "ccInterInjectSummary",
+    "hooks": {
+        "activate": "init"
+    }
+}

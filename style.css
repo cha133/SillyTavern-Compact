@@ -1,0 +1,21 @@
+/* Compact */
+#compact_settings .cc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0;
+}
+
+#compact_settings .cc-number {
+    width: 120px;
+}
+
+#compact_settings .cc-stats {
+    margin-top: 12px;
+    padding: 8px;
+    background: var(--SmartThemeBlurTintColor, rgba(0, 0, 0, 0.05));
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+    white-space: pre-line;
+}
