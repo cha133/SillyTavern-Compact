@@ -20,7 +20,8 @@ import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.j
 import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { ARGUMENT_TYPE } from '../../../slash-commands/SlashCommandArgument.js';
 
-const MODULE_NAME = 'compact';
+const EXTENSION_ID = 'SillyTavern-Compact';
+const SETTINGS_KEY = 'compact';
 const SUMMARY_PROMPT_KEY = 'compact_summary';
 const WARNING_ROUND_STEP = 10;
 
@@ -51,26 +52,26 @@ function toast(kind, message) {
 }
 
 function loadSettings() {
-    if (!extension_settings[MODULE_NAME] || typeof extension_settings[MODULE_NAME] !== 'object') {
-        extension_settings[MODULE_NAME] = {};
+    if (!extension_settings[SETTINGS_KEY] || typeof extension_settings[SETTINGS_KEY] !== 'object') {
+        extension_settings[SETTINGS_KEY] = {};
     }
 
     for (const key of Object.keys(defaultSettings)) {
-        if (extension_settings[MODULE_NAME][key] === undefined) {
-            extension_settings[MODULE_NAME][key] = defaultSettings[key];
+        if (extension_settings[SETTINGS_KEY][key] === undefined) {
+            extension_settings[SETTINGS_KEY][key] = defaultSettings[key];
         }
     }
 
-    settings.triggerTokens = readPositiveNumber(extension_settings[MODULE_NAME].triggerTokens, defaultSettings.triggerTokens);
-    settings.keepRounds = readPositiveNumber(extension_settings[MODULE_NAME].keepRounds, defaultSettings.keepRounds);
+    settings.triggerTokens = readPositiveNumber(extension_settings[SETTINGS_KEY].triggerTokens, defaultSettings.triggerTokens);
+    settings.keepRounds = readPositiveNumber(extension_settings[SETTINGS_KEY].keepRounds, defaultSettings.keepRounds);
 
-    extension_settings[MODULE_NAME].triggerTokens = settings.triggerTokens;
-    extension_settings[MODULE_NAME].keepRounds = settings.keepRounds;
+    extension_settings[SETTINGS_KEY].triggerTokens = settings.triggerTokens;
+    extension_settings[SETTINGS_KEY].keepRounds = settings.keepRounds;
 }
 
 function saveSettings() {
-    extension_settings[MODULE_NAME].triggerTokens = settings.triggerTokens;
-    extension_settings[MODULE_NAME].keepRounds = settings.keepRounds;
+    extension_settings[SETTINGS_KEY].triggerTokens = settings.triggerTokens;
+    extension_settings[SETTINGS_KEY].keepRounds = settings.keepRounds;
     saveSettingsDebounced();
 }
 
@@ -102,10 +103,10 @@ function setupListeners() {
 function getMetadata() {
     const ctx = getContext();
     if (!ctx.chatMetadata) ctx.chatMetadata = {};
-    if (!ctx.chatMetadata.compact || typeof ctx.chatMetadata.compact !== 'object') {
-        ctx.chatMetadata.compact = {};
+    if (!ctx.chatMetadata[SETTINGS_KEY] || typeof ctx.chatMetadata[SETTINGS_KEY] !== 'object') {
+        ctx.chatMetadata[SETTINGS_KEY] = {};
     }
-    return ctx.chatMetadata.compact;
+    return ctx.chatMetadata[SETTINGS_KEY];
 }
 
 function readSummaryFromMetadata() {
@@ -355,7 +356,7 @@ async function updateStats() {
 export async function init() {
     loadSettings();
 
-    const html = await renderExtensionTemplateAsync('third-party/compact', 'settings', {});
+    const html = await renderExtensionTemplateAsync(`third-party/${EXTENSION_ID}`, 'settings', {});
     $('#extensions_settings').append(html);
 
     setupListeners();
